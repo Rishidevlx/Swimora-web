@@ -1,0 +1,46 @@
+{
+  "name": "swimora",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "vite",
+    "server": "node server/index.mjs",
+    "worker": "node server/worker/outboxWorker.mjs",
+    "migrate": "node server/db/migrate.mjs up",
+    "migrate:rollback": "node server/db/migrate.mjs down",
+    "migrate:check": "node server/db/migrate.mjs check",
+    "seed:dev": "node server/db/seed.mjs",
+    "bootstrap:admin": "node server/db/bootstrapAdmin.mjs",
+    "backup": "node server/db/backup.mjs backup",
+    "restore": "node server/db/backup.mjs restore",
+    "package:hostinger": "node deploy/package-hostinger.mjs",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "node tests/e2e/browser.verify.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "jsqr": "^1.4.0",
+    "lucide-react": "^1.57.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "oxlint": "^1.81.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0"
+  }
+}
